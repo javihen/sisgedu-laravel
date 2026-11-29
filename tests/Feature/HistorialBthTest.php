@@ -304,4 +304,105 @@ class HistorialBthTest extends TestCase
             'anio' => 2026,
         ]);
     }
+
+    public function test_it_loads_course_students_with_historical_averages_and_the_automatic_2026_average(): void
+    {
+        DB::table('notas')->insert([
+            [
+                'calificacion' => 88,
+                'periodo' => 2,
+                'id_estudiante' => 'E001',
+                'idAsignacion' => 1,
+                'id_gestion' => 1,
+            ],
+            [
+                'calificacion' => 91,
+                'periodo' => 3,
+                'id_estudiante' => 'E001',
+                'idAsignacion' => 1,
+                'id_gestion' => 1,
+            ],
+        ]);
+        DB::table('promedios_historicos_bth')->insert([
+            [
+                'id_estudiante' => 'E001',
+                'id_materia' => 10,
+                'anio' => 2024,
+                'promedio' => 75,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'id_estudiante' => 'E001',
+                'id_materia' => 10,
+                'anio' => 2025,
+                'promedio' => 81,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+
+        $this->withSession(['gestion_activa' => 1])
+            ->getJson('/curso/C1/historial-bth-masivo?id_materia=10')
+            ->assertOk()
+            ->assertJsonPath('materia_seleccionada', 10)
+            ->assertJsonPath('estudiantes.0.id', 'E001')
+            ->assertJsonPath('estudiantes.0.promedio_2024', '75.00')
+            ->assertJsonPath('estudiantes.0.promedio_2025', '81.00')
+            ->assertJsonPath('estudiantes.0.promedio_2026', 84)
+            ->assertJsonPath('estudiantes.0.promedio_2026_automatico', true);
+    }
+
+    public function test_it_saves_historical_averages_for_all_course_students_but_not_2026(): void
+    {
+        $this->withSession(['gestion_activa' => 1])
+            ->putJson('/curso/C1/historial-bth-masivo', [
+                'id_materia' => 10,
+                'estudiantes' => [
+                    [
+                        'id_estudiante' => 'E001',
+                        '2024' => 76,
+                        '2025' => 82,
+                    ],
+                ],
+            ])
+            ->assertOk()
+            ->assertJsonPath('success', true);
+
+        $this->assertDatabaseHas('promedios_historicos_bth', [
+            'id_estudiante' => 'E001',
+            'id_materia' => 10,
+            'anio' => 2024,
+            'promedio' => 76,
+        ]);
+        $this->assertDatabaseHas('promedios_historicos_bth', [
+            'id_estudiante' => 'E001',
+            'id_materia' => 10,
+            'anio' => 2025,
+            'promedio' => 82,
+        ]);
+        $this->assertDatabaseMissing('promedios_historicos_bth', [
+            'id_estudiante' => 'E001',
+            'id_materia' => 10,
+            'anio' => 2026,
+        ]);
+    }
+
+    public function test_it_rejects_mass_averages_for_subjects_not_assigned_to_the_course(): void
+    {
+        $this->withSession(['gestion_activa' => 1])
+            ->putJson('/curso/C1/historial-bth-masivo', [
+                'id_materia' => 20,
+                'estudiantes' => [
+                    [
+                        'id_estudiante' => 'E001',
+                        '2024' => 76,
+                        '2025' => 82,
+                    ],
+                ],
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('promedios_historicos_bth', 0);
+    }
 }

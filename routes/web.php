@@ -45,6 +45,10 @@ Route::delete('/curso/destroy/{id}', [CursoController::class, 'destroy'])->name(
 Route::get('/curso/asignado/{id}', [CursoController::class, 'CursosAsignados'])->name('curso.asignados');
 Route::get('/curso/{id}/reprobaciones', [CursoController::class, 'reprobaciones'])->name('curso.reprobaciones');
 Route::get('/curso/{id}/centralizador-notas.pdf', [CursoController::class, 'centralizadorPdf'])->name('curso.reprobaciones.centralizador');
+Route::get('/curso/{idCurso}/historial-bth-masivo', [HistorialBthController::class, 'obtenerMasivo'])
+    ->name('curso.historial-bth-masivo.obtener');
+Route::put('/curso/{idCurso}/historial-bth-masivo', [HistorialBthController::class, 'actualizarMasivo'])
+    ->name('curso.historial-bth-masivo.actualizar');
 Route::get('/curso/{turno}/{nivel}', [CursoController::class, 'getCursos'])->name('curso.getCursos');
 // API: todos los cursos (para poblar selects)
 Route::get('/cursos', [CursoController::class, 'listAll'])->name('curso.listAll');
@@ -65,7 +69,6 @@ Route::get('/estudiante/{idEstudiante}/historial-bth', [HistorialBthController::
     ->name('estudiante.historial-bth.obtener');
 Route::put('/estudiante/{idEstudiante}/historial-bth', [HistorialBthController::class, 'actualizar'])
     ->name('estudiante.historial-bth.actualizar');
-
 Route::get('/estudiante-asistencia/{id}', [EstudianteController::class, 'estudiantexasistencia'])->name('estudiante.asistencia');
 
 Route::get('/estudiante-curso/{id}/reporte', [EstudianteController::class, 'reportePDF'])->name('estudiante.reportePDF');

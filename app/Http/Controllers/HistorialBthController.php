@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Asignacion;
 use App\Models\Estudiante;
 use App\Models\Gestion;
+use App\Models\Inscripcion;
 use App\Models\Nota;
 use App\Models\PromedioHistoricoBth;
 use Illuminate\Http\JsonResponse;
@@ -135,6 +136,7 @@ class HistorialBthController extends Controller
                             ->where('id_materia', $idMateria)
                             ->where('anio', $anio)
                             ->delete();
+
                         continue;
                     }
 
@@ -150,6 +152,7 @@ class HistorialBthController extends Controller
 
                     if ($promedio === null || $promedio === '') {
                         $consulta->delete();
+
                         continue;
                     }
 
@@ -165,6 +168,140 @@ class HistorialBthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Los promedios históricos se guardaron correctamente.',
+        ]);
+    }
+
+    public function obtenerMasivo(Request $request, string $idCurso): JsonResponse
+    {
+        $validated = $request->validate([
+            'id_materia' => 'sometimes|integer',
+        ]);
+        $idGestion = session('gestion_activa');
+
+        if (! $idGestion) {
+            return response()->json(['error' => 'No hay una gestión activa para consultar el curso.'], 422);
+        }
+
+        $materias = $this->materiasDelCurso($idCurso);
+        $tieneMateriaSolicitada = isset($validated['id_materia']);
+        $idMateria = $tieneMateriaSolicitada
+            ? (int) $validated['id_materia']
+            : (int) $materias->first()?->id_materia;
+        $idsMaterias = $materias->pluck('id_materia')->map(fn ($id) => (int) $id)->all();
+
+        if ($tieneMateriaSolicitada && ! in_array($idMateria, $idsMaterias, true)) {
+            return response()->json(['error' => 'La materia seleccionada no pertenece al curso.'], 403);
+        }
+
+        $estudiantes = Inscripcion::query()
+            ->with('estudiante')
+            ->where('id_curso', $idCurso)
+            ->where('id_gestion', $idGestion)
+            ->get()
+            ->pluck('estudiante')
+            ->filter()
+            ->unique('id_estudiante')
+            ->sortBy(fn (Estudiante $estudiante) => trim("{$estudiante->appaterno} {$estudiante->apmaterno} {$estudiante->nombres}"))
+            ->values();
+        $idsEstudiantes = $estudiantes->pluck('id_estudiante')->all();
+        $historicos = $idMateria
+            ? PromedioHistoricoBth::query()
+                ->whereIn('id_estudiante', $idsEstudiantes)
+                ->where('id_materia', $idMateria)
+                ->whereIn('anio', [2024, 2025, 2026])
+                ->get()
+                ->keyBy(fn (PromedioHistoricoBth $registro) => "{$registro->id_estudiante}|{$registro->anio}")
+            : collect();
+        $promediosFinales = $idMateria
+            ? $this->promediosFinalesGestionMasivos($idsEstudiantes, $idCurso, $idMateria)
+            : collect();
+
+        return response()->json([
+            'materia_seleccionada' => $idMateria ?: null,
+            'materias' => $materias->map(fn ($materia) => [
+                'id' => (int) $materia->id_materia,
+                'nombre' => trim($materia->area),
+            ])->values(),
+            'estudiantes' => $estudiantes->map(function (Estudiante $estudiante) use ($historicos, $promediosFinales) {
+                $idEstudiante = $estudiante->id_estudiante;
+                $promedio2026 = $promediosFinales->get($idEstudiante)
+                    ?? $historicos->get("{$idEstudiante}|2026")?->promedio;
+
+                return [
+                    'id' => $idEstudiante,
+                    'nombre' => trim("{$estudiante->appaterno} {$estudiante->apmaterno} {$estudiante->nombres}"),
+                    'promedio_2024' => $historicos->get("{$idEstudiante}|2024")?->promedio,
+                    'promedio_2025' => $historicos->get("{$idEstudiante}|2025")?->promedio,
+                    'promedio_2026' => $promedio2026 === null ? null : (int) round((float) $promedio2026),
+                    'promedio_2026_automatico' => $promediosFinales->has($idEstudiante),
+                ];
+            }),
+        ]);
+    }
+
+    public function actualizarMasivo(Request $request, string $idCurso): JsonResponse
+    {
+        $validated = $request->validate([
+            'id_materia' => 'required|integer',
+            'estudiantes' => 'required|array|min:1',
+            'estudiantes.*' => 'required|array:id_estudiante,2024,2025',
+            'estudiantes.*.id_estudiante' => 'required|string|distinct',
+            'estudiantes.*.2024' => 'nullable|integer|between:0,100',
+            'estudiantes.*.2025' => 'nullable|integer|between:0,100',
+        ], [
+            'estudiantes.*.*.integer' => 'Cada promedio debe ser un número entero.',
+            'estudiantes.*.*.between' => 'Cada promedio debe estar entre 0 y 100.',
+        ]);
+        $idGestion = session('gestion_activa');
+
+        if (! $idGestion) {
+            return response()->json(['error' => 'No hay una gestión activa para guardar los promedios.'], 422);
+        }
+
+        $idsMateriasPermitidos = $this->materiasDelCurso($idCurso)
+            ->pluck('id_materia')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        if (! in_array((int) $validated['id_materia'], $idsMateriasPermitidos, true)) {
+            return response()->json(['error' => 'La materia seleccionada no pertenece al curso.'], 403);
+        }
+
+        $idsEstudiantes = collect($validated['estudiantes'])
+            ->pluck('id_estudiante')
+            ->all();
+        $idsInscritos = Inscripcion::query()
+            ->where('id_curso', $idCurso)
+            ->where('id_gestion', $idGestion)
+            ->whereIn('id_estudiante', $idsEstudiantes)
+            ->pluck('id_estudiante')
+            ->all();
+
+        if (count($idsInscritos) !== count($idsEstudiantes)) {
+            return response()->json(['error' => 'Uno o más estudiantes no están inscritos en este curso durante la gestión activa.'], 403);
+        }
+
+        DB::transaction(function () use ($validated) {
+            foreach ($validated['estudiantes'] as $fila) {
+                foreach ([2024, 2025] as $anio) {
+                    $promedio = $fila[(string) $anio] ?? null;
+
+                    if ($promedio === null || $promedio === '') {
+                        continue;
+                    }
+
+                    PromedioHistoricoBth::query()->updateOrCreate([
+                        'id_estudiante' => $fila['id_estudiante'],
+                        'id_materia' => $validated['id_materia'],
+                        'anio' => $anio,
+                    ], ['promedio' => $promedio]);
+                }
+            }
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Los promedios históricos se guardaron correctamente para el curso.',
         ]);
     }
 
@@ -225,6 +362,41 @@ class HistorialBthController extends Controller
                 }
 
                 return (int) round($promediosTrimestrales->avg());
+            })
+            ->filter(fn ($promedio) => $promedio !== null);
+    }
+
+    private function promediosFinalesGestionMasivos(array $idsEstudiantes, string $idCurso, int $idMateria): Collection
+    {
+        $gestionId = session('gestion_activa');
+        $gestion = $gestionId ? Gestion::find($gestionId) : null;
+
+        if (! $gestion || (int) $gestion->anio !== 2026 || $idsEstudiantes === []) {
+            return collect();
+        }
+
+        return Nota::query()
+            ->join('asignaciones', 'notas.idAsignacion', '=', 'asignaciones.idAsignacion')
+            ->whereIn('notas.id_estudiante', $idsEstudiantes)
+            ->where('notas.id_gestion', $gestionId)
+            ->where('asignaciones.idcurso', $idCurso)
+            ->where('asignaciones.id_gestion', $gestionId)
+            ->where('asignaciones.id_materia', $idMateria)
+            ->whereIn('notas.periodo', [1, 2, 3])
+            ->get([
+                'notas.id_estudiante',
+                'notas.periodo',
+                'notas.calificacion',
+            ])
+            ->groupBy('id_estudiante')
+            ->map(function (Collection $notasEstudiante) {
+                $promediosTrimestrales = $notasEstudiante
+                    ->groupBy('periodo')
+                    ->map(fn (Collection $notasTrimestre) => $notasTrimestre->avg('calificacion'));
+
+                return $promediosTrimestrales->count() === 3
+                    ? (int) round($promediosTrimestrales->avg())
+                    : null;
             })
             ->filter(fn ($promedio) => $promedio !== null);
     }
