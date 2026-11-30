@@ -45,6 +45,8 @@ Route::delete('/curso/destroy/{id}', [CursoController::class, 'destroy'])->name(
 Route::get('/curso/asignado/{id}', [CursoController::class, 'CursosAsignados'])->name('curso.asignados');
 Route::get('/curso/{id}/reprobaciones', [CursoController::class, 'reprobaciones'])->name('curso.reprobaciones');
 Route::get('/curso/{id}/centralizador-notas.pdf', [CursoController::class, 'centralizadorPdf'])->name('curso.reprobaciones.centralizador');
+Route::get('/curso/{id}/centralizador-notas.xlsx', [CursoController::class, 'centralizadorExcel'])
+    ->name('curso.reprobaciones.centralizador.excel');
 Route::get('/curso/{idCurso}/historial-bth-masivo', [HistorialBthController::class, 'obtenerMasivo'])
     ->name('curso.historial-bth-masivo.obtener');
 Route::put('/curso/{idCurso}/historial-bth-masivo', [HistorialBthController::class, 'actualizarMasivo'])

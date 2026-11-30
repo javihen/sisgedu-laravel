@@ -13,6 +13,14 @@
                         class="fa-regular fa-file-pdf"></i></a>
                 <a href="" class="py-1 px-2 rounded text-green-700 border border-green-700 bg-white"><i
                         class="fa-regular fa-file-excel"></i></a>
+                <a href="{{ route('curso.reprobaciones.centralizador.excel', $curso->id) }}"
+                    class="inline-flex items-center gap-1.5 rounded bg-emerald-700 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-800">
+                    Centralizador
+                </a>
+                <a href=""
+                    class="inline-flex items-center gap-1.5 rounded bg-emerald-700 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-800">
+                    BTH Excelencia
+                </a>
             </div>
             {{-- <div class="bg-white w-fit px-4 text-center rounded-md">
                 <p class="text-md italic uppercase">Comunicacion y Lenguajes: Lengua originaria</p>
@@ -423,7 +431,8 @@
                     <div class="flex items-center justify-between bg-[#8B00FF] px-6 py-4 text-white">
                         <div>
                             <h2 id="historial-bth-title" class="text-base font-bold">Historial de promedios BTH</h2>
-                            <p id="historial-bth-estudiante" class="mt-1 text-xs text-purple-100">Cargando estudiante...</p>
+                            <p id="historial-bth-estudiante" class="mt-1 text-xs text-purple-100">Cargando estudiante...
+                            </p>
                         </div>
                         <button id="cerrar-historial-bth" type="button" aria-label="Cerrar"
                             class="rounded-lg p-2 text-purple-100 hover:bg-white/10 hover:text-white">&times;</button>
@@ -448,20 +457,23 @@
                                 </thead>
                                 <tbody id="historial-bth-filas">
                                     <tr>
-                                        <td colspan="7" class="px-4 py-8 text-center text-slate-500">Seleccione un estudiante.</td>
+                                        <td colspan="7" class="px-4 py-8 text-center text-slate-500">Seleccione un
+                                            estudiante.</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white px-6 py-4">
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white px-6 py-4">
                         <div id="historial-bth-alerta" class="hidden rounded-md border px-3 py-2 text-xs" role="status"
                             aria-live="polite"></div>
                         <div class="ml-auto flex gap-2">
                             <button id="cerrar-historial-bth-footer" type="button"
                                 class="rounded border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Cerrar</button>
                             <button id="guardar-historial-bth" type="button" disabled
-                                class="rounded bg-[#8B00FF] px-4 py-2 text-sm font-semibold text-white hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-50">Guardar promedios</button>
+                                class="rounded bg-[#8B00FF] px-4 py-2 text-sm font-semibold text-white hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-50">Guardar
+                                promedios</button>
                         </div>
                     </div>
                 </div>
@@ -970,7 +982,8 @@
         }
 
         async function cargarHistorialBth() {
-            const url = `${historialBthRuta.replace(':id', encodeURIComponent(estudianteHistorialBthActual))}?id_curso=${encodeURIComponent(cursoBoletinId)}`;
+            const url =
+                `${historialBthRuta.replace(':id', encodeURIComponent(estudianteHistorialBthActual))}?id_curso=${encodeURIComponent(cursoBoletinId)}`;
 
             try {
                 const response = await fetch(url, {
@@ -1053,7 +1066,10 @@
                     return;
                 }
 
-                const { materia, anio } = input.dataset;
+                const {
+                    materia,
+                    anio
+                } = input.dataset;
                 promedios[materia] ??= {};
                 promedios[materia][anio] = input.value === '' ? null : input.value;
             });

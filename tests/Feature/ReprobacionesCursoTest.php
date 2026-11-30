@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 use Tests\TestCase;
 
 class ReprobacionesCursoTest extends TestCase
@@ -121,7 +122,9 @@ class ReprobacionesCursoTest extends TestCase
             ->assertSee('50 pts')
             ->assertDontSee('50.33')
             ->assertDontSee('50.99')
-            ->assertSee('materia reprobada');
+            ->assertSee('materia reprobada')
+            ->assertSee('Generar Excel Centralizador')
+            ->assertSee(route('curso.reprobaciones.centralizador.excel', 'C21A'), false);
     }
 
     public function test_the_report_card_can_be_limited_to_the_selected_course(): void
@@ -279,6 +282,35 @@ class ReprobacionesCursoTest extends TestCase
             ->assertHeader('content-type', 'application/pdf');
 
         $this->assertStringStartsWith('%PDF', $response->getContent());
+    }
+
+    public function test_it_generates_a_course_excel_centralizer_with_students_and_all_period_averages(): void
+    {
+        $response = $this->withSession(['gestion_activa' => 1])
+            ->get('/curso/C21A/centralizador-notas.xlsx');
+
+        $response->assertOk()
+            ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            ->assertHeader('content-disposition', 'attachment; filename=centralizador_C21A_2026.xlsx');
+
+        $archivoTemporal = $response->baseResponse->getFile()->getPathname();
+
+        try {
+            $hoja = IOFactory::createReader('Xlsx')->load($archivoTemporal)->getActiveSheet();
+
+            $this->assertSame('CENTRALIZADOR DE CALIFICACIONES', $hoja->getCell('A1')->getValue());
+            $this->assertSame('Materia reprobada', $hoja->getCell('E5')->getValue());
+            $this->assertSame('1er trimestre', $hoja->getCell('E6')->getValue());
+            $this->assertSame('Promedio final', $hoja->getCell('H6')->getValue());
+            $this->assertSame(51, $hoja->getCell('H7')->getValue());
+            $this->assertContains('E5:H5', $hoja->getMergeCells());
+            $this->assertSame('Estudiante Dos Aprobado', $hoja->getCell('C7')->getValue());
+            $this->assertSame('DCFCE7', $hoja->getStyle('H7')->getFill()->getStartColor()->getRGB());
+            $this->assertSame('FEE2E2', $hoja->getStyle('F8')->getFill()->getStartColor()->getRGB());
+            $this->assertSame('E7', $hoja->getFreezePane());
+        } finally {
+            unlink($archivoTemporal);
+        }
     }
 
     public function test_it_generates_the_general_enrollment_report_for_the_active_management(): void

@@ -71,6 +71,11 @@
                             <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
                             PDF centralizador
                         </a>
+                        <a href="{{ route('curso.reprobaciones.centralizador.excel', $curso->id) }}"
+                            class="inline-flex items-center gap-1.5 rounded bg-emerald-700 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-800">
+                            <span class="material-symbols-outlined text-[18px]">table_view</span>
+                            Generar Excel Centralizador
+                        </a>
                     </div>
                 </div>
             </section>

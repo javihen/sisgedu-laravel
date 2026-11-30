@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Curso;
+use App\Exports\CentralizadorCursoExport;
 use App\Models\Asignacion;
+use App\Models\Curso;
 use App\Models\Estudiante;
 use App\Models\Gestion;
 use App\Models\Inscripcion;
 use App\Models\Nota;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class CursoController extends Controller
 {
@@ -18,34 +20,34 @@ class CursoController extends Controller
      */
     public function index()
     {
-        //$cursos = curso::all();                  /* Obtiene todas las tuplas de la tabla Cursos de la BD */
+        // $cursos = curso::all();                  /* Obtiene todas las tuplas de la tabla Cursos de la BD */
         $gestionActiva = session('gestion_activa');
         $Minicial = Curso::where('nivel', 0)->where('turno', 'M')->withCount([
             'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
                 $query->where('id_gestion', $gestionActiva);
-            }
+            },
         ])->orderBy('grado')->orderBy('paralelo')->get();
         $Tinicial = Curso::where('nivel', 0)->where('turno', 'T')->withCount([
             'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
                 $query->where('id_gestion', $gestionActiva);
-            }
+            },
         ])->orderBy('grado')->orderBy('paralelo')->get();
         $Mprimaria = Curso::where('nivel', 1)->where('turno', 'M')->withCount([
             'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
                 $query->where('id_gestion', $gestionActiva);
-            }
+            },
         ])->orderBy('grado')->orderBy('paralelo')->get();
         $Tprimaria = Curso::where('nivel', 1)->where('turno', 'T')->withCount([
             'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
                 $query->where('id_gestion', $gestionActiva);
-            }
+            },
         ])->orderBy('grado')->orderBy('paralelo')->get();
         $Msecundaria = Curso::where('nivel', 2)
             ->where('turno', 'M')
             ->withCount([
                 'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
                     $query->where('id_gestion', $gestionActiva);
-                }
+                },
             ])
             ->orderBy('grado')
             ->orderBy('paralelo')
@@ -54,7 +56,7 @@ class CursoController extends Controller
         $Tsecundaria = Curso::where('nivel', 2)->where('turno', 'T')->withCount([
             'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
                 $query->where('id_gestion', $gestionActiva);
-            }
+            },
         ])->orderBy('grado')->orderBy('paralelo')->get();
 
         $coursesForNavigation = collect([
@@ -170,17 +172,18 @@ class CursoController extends Controller
             'paralelo' => 'required',
         ]);
         /* Subimos los datos a la tabla Curso usando el modelo Curso */
-        //Curso::create($request->all());
-        //return redirect()->route('curso.index')->with('success', 'Post created successfully.');
+        // Curso::create($request->all());
+        // return redirect()->route('curso.index')->with('success', 'Post created successfully.');
         try {
             Curso::create([
-                'id' => 'C' . $request->nivel . '' . $request->grado . '' . $request->paralelo,
-                'nombre_curso' => $request->turno . '' . $request->nivel . '' . $request->grado . '' . $request->paralelo,
+                'id' => 'C'.$request->nivel.''.$request->grado.''.$request->paralelo,
+                'nombre_curso' => $request->turno.''.$request->nivel.''.$request->grado.''.$request->paralelo,
                 'turno' => $request->turno,
                 'nivel' => $request->nivel,
                 'grado' => $request->grado,
                 'paralelo' => $request->paralelo,
             ]);
+
             return redirect()->route('curso.index')->with('success', 'El curso se creo satisfactoriamente.');
         } catch (\Exception $e) {
             return redirect()->route('curso.index');
@@ -200,7 +203,7 @@ class CursoController extends Controller
      */
     public function edit(string $id)
     {
-        //no sera necesario puesto que el curso no se editara sino se eliminara y se creara uno nuevo
+        // no sera necesario puesto que el curso no se editara sino se eliminara y se creara uno nuevo
     }
 
     /**
@@ -219,14 +222,14 @@ class CursoController extends Controller
         $cursos = Curso::find($id);
         $cursos->delete();
 
-        //DB::table('cursos')->where('id', $id)->delete();  otra forma de eliminar
+        // DB::table('cursos')->where('id', $id)->delete();  otra forma de eliminar
         return redirect()->route('curso.index')->with('success', 'El curso se elimino satisfactoriamente.');
     }
 
     public function getCursos($turno, $nivel)
     {
         // Filtramos cursos por categoría y subcategoría (ajusta los campos según tu base de datos)
-        $cursos = Curso::where('turno', $turno) //tenemos problemas subrayadospero es cuestion del editor aunque todavia estamos en la busqueda de la soucion
+        $cursos = Curso::where('turno', $turno) // tenemos problemas subrayadospero es cuestion del editor aunque todavia estamos en la busqueda de la soucion
             ->where('nivel', $nivel)
             ->get()
             ->map(function ($curso) {
@@ -254,13 +257,15 @@ class CursoController extends Controller
         return response()->json($cursos);
     }
 
-    public function getCursosNivel($nivel){
-        $cursos = Curso::where('nivel',$nivel)->get()->map(function($curso){
+    public function getCursosNivel($nivel)
+    {
+        $cursos = Curso::where('nivel', $nivel)->get()->map(function ($curso) {
             return [
                 'idCurso' => $curso->id,
                 'nombreCurso' => $curso->display_name,
             ];
         });
+
         return response()->json($cursos);
     }
 
@@ -281,6 +286,36 @@ class CursoController extends Controller
     }
 
     public function centralizadorPdf($id)
+    {
+        $datos = $this->datosCentralizador($id);
+        $curso = $datos['curso'];
+        $gestion = $datos['gestion'];
+        $pdf = Pdf::loadView('curso.pdf-centralizador', $datos)->setPaper('a3', 'landscape');
+
+        return $pdf->stream("centralizador_{$curso->id}_".($gestion?->anio ?? 'gestion').'.pdf');
+    }
+
+    public function centralizadorExcel($id)
+    {
+        $datos = $this->datosCentralizador($id);
+        $curso = $datos['curso'];
+        $gestion = $datos['gestion'];
+        $idArchivo = preg_replace('/[^A-Za-z0-9_-]/', '_', $curso->id);
+        $anio = $gestion?->anio ?? 'gestion';
+
+        return Excel::download(
+            new CentralizadorCursoExport(
+                $curso,
+                $gestion,
+                $datos['asignaciones'],
+                $datos['inscripciones'],
+                $datos['calificaciones'],
+            ),
+            "centralizador_{$idArchivo}_{$anio}.xlsx",
+        );
+    }
+
+    private function datosCentralizador(string $id): array
     {
         $curso = Curso::findOrFail($id);
         $gestionId = session('gestion_activa');
@@ -305,7 +340,7 @@ class CursoController extends Controller
             ->sortBy(function ($inscripcion) {
                 $estudiante = $inscripcion->estudiante;
 
-                return mb_strtolower(trim($estudiante->appaterno . ' ' . $estudiante->apmaterno . ' ' . $estudiante->nombres));
+                return mb_strtolower(trim($estudiante->appaterno.' '.$estudiante->apmaterno.' '.$estudiante->nombres));
             })
             ->values();
 
@@ -325,15 +360,7 @@ class CursoController extends Controller
             }
         }
 
-        $pdf = Pdf::loadView('curso.pdf-centralizador', compact(
-            'curso',
-            'gestion',
-            'asignaciones',
-            'inscripciones',
-            'calificaciones'
-        ))->setPaper('a3', 'landscape');
-
-        return $pdf->stream("centralizador_{$curso->id}_" . ($gestion?->anio ?? 'gestion') . '.pdf');
+        return compact('curso', 'gestion', 'asignaciones', 'inscripciones', 'calificaciones');
     }
 
     public function reprobaciones($id)
@@ -390,7 +417,7 @@ class CursoController extends Controller
                         return [
                             'materia' => $asignacion->materia?->area ?? 'Materia sin nombre',
                             'profesor' => $profesor
-                                ? trim($profesor->nombres . ' ' . $profesor->appaterno . ' ' . $profesor->apmaterno)
+                                ? trim($profesor->nombres.' '.$profesor->appaterno.' '.$profesor->apmaterno)
                                 : 'No asignado',
                             'notas' => $calificaciones->all(),
                             'promedio_final' => $promedioFinal,
@@ -407,7 +434,7 @@ class CursoController extends Controller
 
                 return [
                     'id' => $estudiante->id_estudiante,
-                    'nombre' => trim($estudiante->appaterno . ' ' . $estudiante->apmaterno . ' ' . $estudiante->nombres),
+                    'nombre' => trim($estudiante->appaterno.' '.$estudiante->apmaterno.' '.$estudiante->nombres),
                     'rude' => $estudiante->rude,
                     'materias' => $materias,
                 ];
