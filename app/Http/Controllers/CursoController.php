@@ -20,69 +20,60 @@ class CursoController extends Controller
      */
     public function index()
     {
-        // $cursos = curso::all();                  /* Obtiene todas las tuplas de la tabla Cursos de la BD */
         $gestionActiva = session('gestion_activa');
-        $Minicial = Curso::where('nivel', 0)->where('turno', 'M')->withCount([
+        $cursos = Curso::query()->withCount([
             'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
                 $query->where('id_gestion', $gestionActiva);
             },
-        ])->orderBy('grado')->orderBy('paralelo')->get();
-        $Tinicial = Curso::where('nivel', 0)->where('turno', 'T')->withCount([
-            'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
-                $query->where('id_gestion', $gestionActiva);
-            },
-        ])->orderBy('grado')->orderBy('paralelo')->get();
-        $Mprimaria = Curso::where('nivel', 1)->where('turno', 'M')->withCount([
-            'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
-                $query->where('id_gestion', $gestionActiva);
-            },
-        ])->orderBy('grado')->orderBy('paralelo')->get();
-        $Tprimaria = Curso::where('nivel', 1)->where('turno', 'T')->withCount([
-            'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
-                $query->where('id_gestion', $gestionActiva);
-            },
-        ])->orderBy('grado')->orderBy('paralelo')->get();
-        $Msecundaria = Curso::where('nivel', 2)
-            ->where('turno', 'M')
-            ->withCount([
-                'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
-                    $query->where('id_gestion', $gestionActiva);
-                },
-            ])
+        ])
+            ->orderBy('nivel')
             ->orderBy('grado')
+            ->orderBy('turno')
             ->orderBy('paralelo')
             ->get();
 
-        $Tsecundaria = Curso::where('nivel', 2)->where('turno', 'T')->withCount([
-            'inscripciones as total_estudiantes' => function ($query) use ($gestionActiva) {
-                $query->where('id_gestion', $gestionActiva);
-            },
-        ])->orderBy('grado')->orderBy('paralelo')->get();
+        $niveles = [
+            0 => ['slug' => 'inicial', 'nombre' => 'Inicial Comunitaria'],
+            1 => ['slug' => 'primaria', 'nombre' => 'Primaria Comunitaria'],
+            2 => ['slug' => 'secundaria', 'nombre' => 'Secundaria Regular'],
+        ];
+        $ordinales = [1 => '1ro', 2 => '2do', 3 => '3ro', 4 => '4to', 5 => '5to', 6 => '6to'];
+        $courseGroups = $cursos
+            ->groupBy(fn (Curso $curso) => "{$curso->nivel}|{$curso->grado}|{$curso->turno}")
+            ->map(function ($grupo) use ($niveles, $ordinales) {
+                $curso = $grupo->first();
+                $nivel = (int) $curso->nivel;
+                $grado = (int) $curso->grado;
+                $nivelInfo = $niveles[$nivel] ?? ['slug' => 'nivel-'.$nivel, 'nombre' => 'Nivel '.$nivel];
+                $ordinal = $ordinales[$grado] ?? "{$grado}°";
+                $titulo = match ($nivel) {
+                    0 => match ($grado) {
+                        1 => 'Primera Sección',
+                        2 => 'Segunda Sección',
+                        default => "Sección {$grado}",
+                    },
+                    1 => "{$ordinal} de Primaria",
+                    2 => "{$ordinal} de Secundaria",
+                    default => "{$ordinal} de Nivel {$nivel}",
+                };
 
-        $coursesForNavigation = collect([
-            $Minicial,
-            $Tinicial,
-            $Mprimaria,
-            $Tprimaria,
-            $Msecundaria,
-            $Tsecundaria,
-        ])->flatten(1)->map(fn (Curso $curso) => [
-            'id' => $curso->id,
-            'nivel' => (int) $curso->nivel,
-            'grado' => (int) $curso->grado,
-            'paralelo' => (string) $curso->paralelo,
-            'turno' => $curso->turno,
-        ])->values();
+                return [
+                    'nivel' => $nivel,
+                    'nivel_slug' => $nivelInfo['slug'],
+                    'nivel_nombre' => $nivelInfo['nombre'],
+                    'grado' => $grado,
+                    'titulo' => $titulo,
+                    'turno' => $curso->turno,
+                    'total_estudiantes' => $grupo->sum('total_estudiantes'),
+                    'cursos' => $grupo->values(),
+                ];
+            })
+            ->values();
+        $totalesPorNivel = $cursos->groupBy('nivel')
+            ->map(fn ($cursosNivel) => $cursosNivel->sum('total_estudiantes'));
+        $totalEstudiantes = $cursos->sum('total_estudiantes');
 
-        return view('curso.index', compact(
-            'Minicial',
-            'Tinicial',
-            'Mprimaria',
-            'Tprimaria',
-            'Msecundaria',
-            'Tsecundaria',
-            'coursesForNavigation'
-        ));
+        return view('curso.index', compact('courseGroups', 'totalesPorNivel', 'totalEstudiantes'));
     }
 
     public function reporteMatricula()

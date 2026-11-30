@@ -200,13 +200,13 @@
                             <div class="flex items-center bg-surface-container-low p-1 rounded-lg">
                                 <button
                                     class="px-3 py-1.5 rounded-lg bg-surface-container-lowest font-label-md text-label-md font-semibold text-primary shadow-sm transition-all flex items-center gap-1.5"
-                                    id="btnTurnoManana">
+                                    id="btnTurnoManana" type="button" aria-pressed="true">
                                     <span class="material-symbols-outlined text-[16px]">light_mode</span>
                                     Mañana
                                 </button>
                                 <button
                                     class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md font-medium hover:text-on-surface transition-all flex items-center gap-1.5"
-                                    id="btnTurnoTarde">
+                                    id="btnTurnoTarde" type="button" aria-pressed="false">
                                     <span class="material-symbols-outlined text-[16px]">wb_twilight</span>
                                     Tarde
                                 </button>
@@ -227,782 +227,43 @@
                             <!-- Tab Todos -->
                             <button
                                 class="level-tab px-4 py-2 rounded-lg font-label-lg text-label-lg transition-all text-on-surface-variant hover:bg-surface-container-high font-medium"
-                                data-filter="todos">
+                                data-filter="todos" type="button">
                                 <span>Todos los Niveles</span>
                                 <span
-                                    class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-outline font-data-mono text-data-mono">1,240</span>
+                                    class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-outline font-data-mono text-data-mono">{{ number_format($totalEstudiantes) }}</span>
                             </button>
                             <!-- Tab Inicial -->
                             <button
                                 class="level-tab px-4 py-2 rounded-lg font-label-lg text-label-lg transition-all text-on-surface-variant hover:bg-surface-container-high font-medium flex items-center gap-2"
-                                data-filter="inicial">
+                                data-filter="inicial" type="button">
                                 <span>Educación Inicial en Familia Comunitaria</span>
                                 <span
-                                    class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-data-mono text-data-mono">124</span>
+                                    class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-data-mono text-data-mono">{{ number_format($totalesPorNivel->get(0, 0)) }}</span>
                             </button>
                             <!-- Tab Primaria -->
                             <button
                                 class="level-tab px-4 py-2 rounded-lg font-label-lg text-label-lg transition-all text-on-surface-variant hover:bg-surface-container-high font-medium flex items-center gap-2"
-                                data-filter="primaria">
+                                data-filter="primaria" type="button">
                                 <span>Primaria Comunitaria Vocacional</span>
                                 <span
-                                    class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-data-mono text-data-mono">512</span>
+                                    class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-data-mono text-data-mono">{{ number_format($totalesPorNivel->get(1, 0)) }}</span>
                             </button>
                             <!-- Tab Secundaria (Active Default) -->
                             <button
                                 class="level-tab active px-4 py-2 rounded-lg font-label-lg text-label-lg transition-all bg-primary-container text-on-primary font-semibold shadow-sm flex items-center gap-2"
-                                data-filter="secundaria">
+                                data-filter="secundaria" type="button">
                                 <span class="material-symbols-outlined text-[18px]">verified</span>
                                 <span>Secundaria Comunitaria Productiva</span>
                                 <span
-                                    class="px-2 py-0.5 rounded-full bg-on-primary/20 text-on-primary font-data-mono-bold text-data-mono-bold">604</span>
+                                    class="px-2 py-0.5 rounded-full bg-on-primary/20 text-on-primary font-data-mono-bold text-data-mono-bold">{{ number_format($totalesPorNivel->get(2, 0)) }}</span>
                             </button>
                         </div>
                     </div>
                     <!-- Interactive Course Card Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-gutter-md" id="courseCardsGrid">
-                        <!-- CARD 1: 1ro de Secundaria -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="secundaria" data-name="1ro de secundaria" data-tutor="Prof. Marcela Condori Ramos">
-                            <div class="flex flex-col gap-3">
-                                <!-- Card Header & Badge -->
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Secundaria
-                                            Regular</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">1ro de
-                                            Secundaria</h2>
-                                    </div>
-                                    {{-- <span
-                                        class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                                        98 Estudiantes
-                                    </span> --}}
-                                </div>
-                                <!-- Tutor / Advisor Row -->
-                                {{--  <div class="flex items-center gap-2.5 p-2 bg-surface-container-low rounded-lg">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
-                                        <span class="material-symbols-outlined text-[18px]">school</span>
-                                    </div>
-                                    <div class="flex flex-col min-w-0">
-                                        <span class="font-body-sm text-body-sm text-outline font-medium">Asesor General
-                                            de Grado</span>
-                                        <span
-                                            class="font-label-md text-label-md text-on-surface font-semibold truncate">Prof.
-                                            Marcela Condori Ramos</span>
-                                    </div>
-                                </div> --}}
-                                <!-- Parallel Class Quick Switcher Chips -->
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">34
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">32
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo C</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">32
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <!-- Key Performance Mini Bar -->
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Promedio Trimestral</span>
-                                        <span class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">71.8
-                                            pts</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-secondary text-base">97.4%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Alerta Académica</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold">
-                                            0 en Riesgo
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Action Quick-Launch Bar -->
-                            {{-- <div class="pt-table-row-standard mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all"
-                                    title="Listado Oficial de Estudiantes">
-                                    <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
-                                    Lista
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all"
-                                    title="Boletines Centralizados">
-                                    <span class="material-symbols-outlined text-[16px]">description</span>
-                                    Boletines
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all"
-                                    title="Ficha de Refuerzo y Riesgo">
-                                    <span class="material-symbols-outlined text-[16px]">monitoring</span>
-                                    Riesgo
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-primary text-on-primary hover:opacity-90 rounded font-label-md text-label-md font-semibold flex items-center justify-center gap-1 shadow-sm transition-all"
-                                    title="Centralizador Formato A3">
-                                    <span class="material-symbols-outlined text-[16px]">grid_on</span>
-                                    A3
-                                </button>
-                            </div> --}}
-                        </div>
-                        <!-- CARD 2: 2do de Secundaria -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="secundaria" data-name="2do de secundaria" data-tutor="Lic. Carlos Mendoza Vargas">
-                            <div class="flex flex-col gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Secundaria
-                                            Regular</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">2do de
-                                            Secundaria</h2>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">35
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">35
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo C</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">35
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Promedio Trimestral</span>
-                                        <span class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">66.2
-                                            pts</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-secondary text-base">95.1%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Alerta Académica</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md font-semibold flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-[14px]">info</span>
-                                            2 Observados
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- CARD 3: 3ro de Secundaria -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="secundaria" data-name="3ro de secundaria"
-                            data-tutor="Prof. Roxana Mamani Torrico">
-                            <div class="flex flex-col gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Secundaria
-                                            Regular</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">3ro de
-                                            Secundaria</h2>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">34
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">34
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo C</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">34
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Promedio Trimestral</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">69.5
-                                            pts</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-secondary text-base">96.8%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Alerta Académica</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-[14px]">warning</span>
-                                            1 en Riesgo
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- CARD 4: 4to de Secundaria -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="secundaria" data-name="4to de secundaria" data-tutor="Lic. Fernando Zalles Arze">
-                            <div class="flex flex-col gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Secundaria
-                                            Regular • Pre-BTH</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">4to de
-                                            Secundaria</h2>
-                                    </div>
-                                    <span
-                                        class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                                        99 Estudiantes
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-2.5 p-2 bg-surface-container-low rounded-lg">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
-                                        <span class="material-symbols-outlined text-[18px]">school</span>
-                                    </div>
-                                    <div class="flex flex-col min-w-0">
-                                        <span class="font-body-sm text-body-sm text-outline font-medium">Asesor General
-                                            de Grado</span>
-                                        <span
-                                            class="font-label-md text-label-md text-on-surface font-semibold truncate">Lic.
-                                            Fernando Zalles Arze</span>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">33
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">33
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo C</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">33
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Promedio Trimestral</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">67.1
-                                            pts</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-secondary text-base">94.8%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Alerta Académica</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-[14px]">warning</span>
-                                            2 en Riesgo
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pt-table-row-standard mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
-                                    Lista
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">description</span>
-                                    Boletines
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">monitoring</span>
-                                    Riesgo
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-primary text-on-primary hover:opacity-90 rounded font-label-md text-label-md font-semibold flex items-center justify-center gap-1 shadow-sm transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">grid_on</span>
-                                    A3
-                                </button>
-                            </div>
-                        </div>
-                        <!-- CARD 5: 5to de Secundaria (High Alert Card) -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="secundaria" data-name="5to de secundaria" data-tutor="Ing. Roberto Benítez Paz">
-                            <div class="flex flex-col gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Secundaria
-                                            • BTH Sistemas</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">5to de
-                                            Secundaria</h2>
-                                    </div>
-                                    <span
-                                        class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                                        100 Estudiantes
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-2.5 p-2 bg-surface-container-low rounded-lg">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
-                                        <span class="material-symbols-outlined text-[18px]">school</span>
-                                    </div>
-                                    <div class="flex flex-col min-w-0">
-                                        <span class="font-body-sm text-body-sm text-outline font-medium">Asesor General
-                                            de Grado</span>
-                                        <span
-                                            class="font-label-md text-label-md text-on-surface font-semibold truncate">Ing.
-                                            Roberto Benítez Paz</span>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            class="relative flex flex-col items-center justify-center p-2 rounded-lg bg-error-container/40 text-on-surface hover:bg-primary hover:text-on-primary transition-all group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-error group-hover:text-on-primary">35
-                                                est. (3 alerta)</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">35
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo C</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">30
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Promedio Trimestral</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">64.8
-                                            pts</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">93.2%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Alerta Académica</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-error text-on-error font-label-md text-label-md font-semibold flex items-center gap-1 shadow-sm">
-                                            <span class="material-symbols-outlined text-[14px]">error</span>
-                                            4 en Riesgo Total
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pt-table-row-standard mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
-                                    Lista
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">description</span>
-                                    Boletines
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-error text-on-error hover:opacity-90 rounded font-label-md text-label-md font-semibold flex items-center justify-center gap-1 transition-all shadow-sm">
-                                    <span class="material-symbols-outlined text-[16px]">warning</span>
-                                    Riesgo
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-primary text-on-primary hover:opacity-90 rounded font-label-md text-label-md font-semibold flex items-center justify-center gap-1 shadow-sm transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">grid_on</span>
-                                    A3
-                                </button>
-                            </div>
-                        </div>
-                        <!-- CARD 6: 6to de Secundaria (Graduación y BTH) -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="secundaria" data-name="6to de secundaria"
-                            data-tutor="Lic. Miriam Solares Morales">
-                            <div class="flex flex-col gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Promoción
-                                            2024 • BTH Técnico Medio</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">6to de
-                                            Secundaria</h2>
-                                    </div>
-                                    <span
-                                        class="px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-bold flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-[14px]">school</span>
-                                        100 Estudiantes
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-2.5 p-2 bg-surface-container-low rounded-lg">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
-                                        <span class="material-symbols-outlined text-[18px]">verified_user</span>
-                                    </div>
-                                    <div class="flex flex-col min-w-0">
-                                        <span class="font-body-sm text-body-sm text-outline font-medium">Asesor de
-                                            Promoción</span>
-                                        <span
-                                            class="font-label-md text-label-md text-on-surface font-semibold truncate">Lic.
-                                            Miriam Solares Morales</span>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">34
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">33
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo C</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">33
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Promedio Trimestral</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">74.2
-                                            pts</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-secondary text-base">98.2%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Habilitación BTH</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-[14px]">workspace_premium</span>
-                                            97 Aptos
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pt-table-row-standard mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
-                                    Lista
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">description</span>
-                                    Boletines
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">monitoring</span>
-                                    Riesgo
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-primary text-on-primary hover:opacity-90 rounded font-label-md text-label-md font-semibold flex items-center justify-center gap-1 shadow-sm transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">grid_on</span>
-                                    A3
-                                </button>
-                            </div>
-                        </div>
-                        <!-- CARD 7: Inicial - Kínder (Initially shown when filtered or on 'todos') -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="inicial" data-name="kínder inicial" data-tutor="Prof. Beatriz Callisaya">
-                            <div class="flex flex-col gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Inicial
-                                            Comunitaria</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Segunda
-                                            Sección (Kínder)</h2>
-                                    </div>
-                                    <span
-                                        class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                                        64 Estudiantes
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-2.5 p-2 bg-surface-container-low rounded-lg">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
-                                        <span class="material-symbols-outlined text-[18px]">child_care</span>
-                                    </div>
-                                    <div class="flex flex-col min-w-0">
-                                        <span class="font-body-sm text-body-sm text-outline font-medium">Docente
-                                            Titular</span>
-                                        <span
-                                            class="font-label-md text-label-md text-on-surface font-semibold truncate">Prof.
-                                            Beatriz Callisaya</span>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">32
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">32
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Evaluación
-                                            Cualitativa</span>
-                                        <span class="font-data-mono-bold text-data-mono-bold text-secondary text-base">En
-                                            Desarrollo</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-secondary text-base">96.0%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Estado</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold">
-                                            Regular
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pt-table-row-standard mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
-                                    Lista
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">description</span>
-                                    Boletines
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">monitoring</span>
-                                    Riesgo
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-primary text-on-primary hover:opacity-90 rounded font-label-md text-label-md font-semibold flex items-center justify-center gap-1 shadow-sm transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">grid_on</span>
-                                    A3
-                                </button>
-                            </div>
-                        </div>
-                        <!-- CARD 8: Primaria - 1ro de Primaria (Shown when filtered) -->
-                        <div class="course-card bg-surface-container-lowest rounded-xl p-inset-card shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                            data-level="primaria" data-name="1ro de primaria" data-tutor="Prof. Sonia Gutierrez">
-                            <div class="flex flex-col gap-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex flex-col">
-                                        <span
-                                            class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">Primaria
-                                            Comunitaria</span>
-                                        <h2 class="font-headline-md text-headline-md text-on-surface font-bold">1ro de
-                                            Primaria</h2>
-                                    </div>
-                                    <span
-                                        class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold flex items-center gap-1">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
-                                        92 Estudiantes
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-2.5 p-2 bg-surface-container-low rounded-lg">
-                                    <div
-                                        class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
-                                        <span class="material-symbols-outlined text-[18px]">school</span>
-                                    </div>
-                                    <div class="flex flex-col min-w-0">
-                                        <span class="font-body-sm text-body-sm text-outline font-medium">Maestra de
-                                            Aula</span>
-                                        <span
-                                            class="font-label-md text-label-md text-on-surface font-semibold truncate">Prof.
-                                            Sonia Gutierrez</span>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col gap-1.5">
-                                    <span class="font-label-md text-label-md text-outline font-semibold">Paralelos
-                                        Disponibles:</span>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo A</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">31
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo B</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">31
-                                                est.</span>
-                                        </button>
-                                        <button
-                                            class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary transition-all text-on-surface group">
-                                            <span class="font-headline-sm text-headline-sm font-bold">Paralelo C</span>
-                                            <span
-                                                class="font-data-mono text-data-mono text-outline group-hover:text-on-primary">30
-                                                est.</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
-                                    <div class="flex flex-col">
-                                        <span class="font-body-sm text-body-sm text-outline">Promedio Trimestral</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-on-surface text-base">78.4
-                                            pts</span>
-                                    </div>
-                                    <div class="flex flex-col items-center">
-                                        <span class="font-body-sm text-body-sm text-outline">Asistencia</span>
-                                        <span
-                                            class="font-data-mono-bold text-data-mono-bold text-secondary text-base">97.9%</span>
-                                    </div>
-                                    <div class="flex flex-col items-end">
-                                        <span class="font-body-sm text-body-sm text-outline">Alerta Académica</span>
-                                        <span
-                                            class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold">
-                                            0 en Riesgo
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pt-table-row-standard mt-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
-                                    Lista
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">description</span>
-                                    Boletines
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md flex items-center justify-center gap-1 transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">monitoring</span>
-                                    Riesgo
-                                </button>
-                                <button
-                                    class="h-8 px-2 bg-primary text-on-primary hover:opacity-90 rounded font-label-md text-label-md font-semibold flex items-center justify-center gap-1 shadow-sm transition-all">
-                                    <span class="material-symbols-outlined text-[16px]">grid_on</span>
-                                    A3
-                                </button>
-                            </div>
+                        @include('curso.partials.course-cards')
+                        <div id="courseCardsEmpty" class="hidden col-span-full rounded-xl bg-surface-container-lowest p-6 text-center text-on-surface-variant shadow-sm">
+                            No hay cursos disponibles para el nivel y turno seleccionados.
                         </div>
                     </div>
                     <!-- Quick Navigation Bottom Ledger Notice -->
@@ -1044,7 +305,7 @@
                     const searchInput = document.getElementById('courseSearchInput');
                     const btnManana = document.getElementById('btnTurnoManana');
                     const btnTarde = document.getElementById('btnTurnoTarde');
-                    const navigationCourses = @json($coursesForNavigation);
+                    const emptyState = document.getElementById('courseCardsEmpty');
                     const courseActionRoutes = {
                         lista: @json(route('estudiante.curso', '__COURSE_ID__')),
                         boletines: @json(route('notas.centralizador', '__COURSE_ID__')),
@@ -1057,68 +318,44 @@
 
                     function updateCardVisibility() {
                         const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+                        let visibleCards = 0;
 
                         cards.forEach(card => {
                             const cardLevel = card.getAttribute('data-level');
+                            const cardTurno = card.getAttribute('data-turno');
                             const cardName = (card.getAttribute('data-name') || '').toLowerCase();
-                            const cardTutor = (card.getAttribute('data-tutor') || '').toLowerCase();
 
                             const matchesLevel = (currentFilter === 'todos') || (cardLevel === currentFilter);
-                            const matchesSearch = !searchTerm || cardName.includes(searchTerm) || cardTutor
-                                .includes(searchTerm);
+                            const matchesTurno = cardTurno === currentTurno;
+                            const matchesSearch = !searchTerm || cardName.includes(searchTerm);
 
-                            if (matchesLevel && matchesSearch) {
+                            if (matchesLevel && matchesTurno && matchesSearch) {
                                 card.style.display = 'flex';
+                                visibleCards++;
                             } else {
                                 card.style.display = 'none';
                             }
                         });
+                        emptyState?.classList.toggle('hidden', visibleCards > 0);
                     }
 
-                    function getCardCourse(card, paralelo = null) {
-                        const niveles = {
-                            inicial: 0,
-                            primaria: 1,
-                            secundaria: 2,
-                        };
-                        const nivel = niveles[card.dataset.level];
-                        const gradeMatch = (card.dataset.name || '').match(/\d+/);
-                        const grado = Number(card.dataset.grade || gradeMatch?.[0] || 2);
-
-                        return navigationCourses.find(course =>
-                            course.nivel === nivel &&
-                            course.grado === grado &&
-                            course.turno === currentTurno &&
-                            (!paralelo || course.paralelo.toUpperCase() === paralelo.toUpperCase())
-                        );
-                    }
-
-                    function navigateToCourseAction(card, action, paralelo = null) {
-                        const curso = getCardCourse(card, paralelo);
-                        if (!curso) {
-                            const parallelText = paralelo ? ` paralelo ${paralelo}` : '';
-                            window.alert(`No existe el curso de grado ${card.dataset.name}${parallelText} en el turno seleccionado.`);
+                    function navigateToCourseAction(card, action) {
+                        const route = courseActionRoutes[action];
+                        const courseId = card.dataset.courseId;
+                        if (!route || !courseId) {
+                            window.alert('No se pudo determinar el curso para esta acción.');
                             return;
                         }
 
-                        window.location.href = courseActionRoutes[action].replace('__COURSE_ID__', encodeURIComponent(curso.id));
+                        window.location.href = route.replace('__COURSE_ID__', encodeURIComponent(courseId));
                     }
 
                     document.addEventListener('click', event => {
-                        const button = event.target.closest('.course-card button');
+                        const button = event.target.closest('.course-card [data-course-action]');
                         if (!button) return;
 
                         const card = button.closest('.course-card');
-                        const actionBar = button.closest('.pt-table-row-standard');
-
-                        if (actionBar) {
-                            const action = ['lista', 'boletines', 'riesgo', 'a3'][Array.from(actionBar.children).indexOf(button)];
-                            if (action) navigateToCourseAction(card, action);
-                            return;
-                        }
-
-                        const parallel = button.querySelector('span')?.textContent.trim().match(/^Paralelo\s+(.+)$/)?.[1];
-                        if (parallel) navigateToCourseAction(card, 'lista', parallel);
+                        navigateToCourseAction(card, button.dataset.courseAction);
                     });
 
                     tabs.forEach(tab => {
@@ -1146,18 +383,24 @@
                     if (btnManana && btnTarde) {
                         btnManana.addEventListener('click', () => {
                             currentTurno = 'M';
+                            btnManana.setAttribute('aria-pressed', 'true');
+                            btnTarde.setAttribute('aria-pressed', 'false');
                             btnManana.className =
                                 'px-3 py-1.5 rounded-lg bg-surface-container-lowest font-label-md text-label-md font-semibold text-primary shadow-sm transition-all flex items-center gap-1.5';
                             btnTarde.className =
                                 'px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md font-medium hover:text-on-surface transition-all flex items-center gap-1.5';
+                            updateCardVisibility();
                         });
 
                         btnTarde.addEventListener('click', () => {
                             currentTurno = 'T';
+                            btnTarde.setAttribute('aria-pressed', 'true');
+                            btnManana.setAttribute('aria-pressed', 'false');
                             btnTarde.className =
                                 'px-3 py-1.5 rounded-lg bg-surface-container-lowest font-label-md text-label-md font-semibold text-primary shadow-sm transition-all flex items-center gap-1.5';
                             btnManana.className =
                                 'px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md font-medium hover:text-on-surface transition-all flex items-center gap-1.5';
+                            updateCardVisibility();
                         });
                     }
 
@@ -1173,9 +416,9 @@
 
 
 
-        <div class=" ml-3 w-full mt-2 h-12 bg-[#38BC9B] rounded-md flex justify-center items-center ">
+        {{-- <div class=" ml-3 w-full mt-2 h-12 bg-[#38BC9B] rounded-md flex justify-center items-center ">
             <p class="text-white text-sm ">LISTADO DE CURSOS</p>
-        </div>
+        </div> --}}
         @if (session('success'))
             <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 4000)" x-show="show" x-transition class="w-full  my-4">
                 <div
@@ -1187,375 +430,13 @@
             </div>
         @endif
 
-        {{-- Contenedores por nivel de cursos --}}
-        <div class=" mx-3 mt-2 flex flex-row gap-1 w-full">
-            <div class="flex-auto">
-                <div
-                    class=" bg-white flex flex-col items-center justify-center p-4 border-slate-300 border shadow-md rounded-xs h-fit">
-                    <p class="text-[14px] font-semibold">INICIAL EN FAMILIA COMUNITARIA</p>
-                    <p class="text-[10px]">Unidad Educativa Cristiano Vida Nueva</p>
-                </div>
-                {{-- <div class=" flex mt-1 bg-white h-fit border border-slate-300 shadow-md rounded-xs p-4">
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Estudiantes</p>
-                    </div>
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Retirados</p>
-                    </div>
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Efectivo</p>
-                    </div>
-                </div> --}}
-                <div class="flex flex-col mt-1 bg-white h-fit border border-slate-300 shadow-md rounded-xs p-4">
-                    <div class="group w-full">
-                        <!-- Botón principal -->
-                        <a href="#"
-                            class="w-full text-center flex justify-center items-center text-[12px] bg-[#3B82F5] text-white h-9 hover:bg-[#2c69cc] rounded-sm font-semibold transition-colors">
-                            TURNO MAÑANA
-                        </a>
 
-                        <!-- Contenido oculto que se mostrará al hacer hover -->
-                        <div
-                            class="flex flex-col mt-2 gap-1 bg-slate-200 p-2 rounded-sm max-h-0 overflow-hidden opacity-0 group-hover:max-h-96 group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                            @foreach ($Minicial as $MI)
-                                <div class="flex flex-row gap-1">
-                                    <div
-                                        class="border bg-white border-slate-600 h-9 flex justify-center items-center w-full hover:bg-slate-500 hover:text-white cursor-pointer">
-                                        <p class="text-[12px]">{{ $MI->display_name }}</p>
-                                    </div>
-                                    <div>
-                                        <a href="#"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-slate-600 text-[12px] text-blue-600">{{ $MI->total_estudiantes }}</a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('estudiante.curso', $MI->id) }}"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-green-600 text-green-600 hover:text-white hover:bg-green-600">
-                                            <i class='bx bx-book'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('curso.reprobaciones', $MI->id) }}" title="Estudiantes reprobados"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                            <i class='bx bx-error-circle'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <form action="{{ route('curso.destroy', $MI->id) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                onclick="return confirm('¿Estás seguro de eliminar este curso?')"
-                                                class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                                <i class='bx bx-trash'></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-
-                    </div>
-                    <div class="group w-full">
-                        <!-- Botón principal -->
-                        <a href="#"
-                            class="w-full text-center flex justify-center items-center text-[12px] bg-[#3B82F5] text-white h-9 hover:bg-[#2c69cc] rounded-sm font-semibold transition-colors">
-                            TURNO TARDE
-                        </a>
-
-                        <!-- Contenido oculto que se mostrará al hacer hover -->
-                        <div
-                            class="flex flex-col mt-2 gap-1 bg-slate-200 p-2 rounded-sm max-h-0 overflow-hidden opacity-0 group-hover:max-h-96 group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                            @foreach ($Tinicial as $TI)
-                                <div class="flex flex-row gap-1">
-                                    <div
-                                        class="border bg-white border-slate-600 h-9 flex justify-center items-center w-full hover:bg-slate-500 hover:text-white cursor-pointer">
-                                        <p class="text-[12px]">{{ $TI->display_name }}</p>
-                                    </div>
-                                    <div>
-                                        <a href="#"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-slate-600 text-[12px] text-blue-600">{{ $TI->total_estudiantes }}</a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('estudiante.curso', $TI->id) }}"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-green-600 text-green-600 hover:text-white hover:bg-green-600">
-                                            <i class='bx bx-book'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('curso.reprobaciones', $TI->id) }}" title="Estudiantes reprobados"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                            <i class='bx bx-error-circle'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <form action="{{ route('curso.destroy', $TI->id) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                onclick="return confirm('¿Estás seguro de eliminar este curso?')"
-                                                class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                                <i class='bx bx-trash'></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="flex-auto">
-                <div
-                    class=" bg-white flex flex-col flex-auto items-center justify-center p-4 border border-slate-300 shadow-md rounded-xs h-fit">
-                    <p class="text-[14px] font-semibold">PRIMARIA COMUNITARIA VOCACIONAL</p>
-                    <p class="text-[10px]">Unidad Educativa Cristiano Vida Nueva</p>
-                </div>
-                {{-- <div class=" flex mt-1 bg-white h-fit border border-slate-300 shadow-md rounded-xs p-4">
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Estudiantes</p>
-                    </div>
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Retirados</p>
-                    </div>
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Efectivo</p>
-                    </div>
-                </div> --}}
-                <div class="flex flex-col mt-1 bg-white h-fit border border-slate-300 shadow-md rounded-xs p-4">
-                    <div class="group w-full">
-                        <!-- Botón principal -->
-                        <a href="#"
-                            class="w-full text-center flex justify-center items-center text-[12px] bg-[#3B82F5] text-white h-9 hover:bg-[#2c69cc] rounded-sm font-semibold transition-colors">
-                            TURNO MAÑANA
-                        </a>
-
-                        <!-- Contenido oculto que se mostrará al hacer hover -->
-                        <div
-                            class="flex flex-col mt-2 gap-1 bg-slate-200 p-2 rounded-sm max-h-0 overflow-hidden opacity-0 group-hover:max-h-[550px] group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                            @foreach ($Mprimaria as $MP)
-                                <div class="flex flex-row gap-1">
-                                    <div
-                                        class="border bg-white border-slate-600 h-9 flex justify-center items-center w-full hover:bg-slate-500 hover:text-white cursor-pointer">
-                                        <p class="text-[12px]">{{ $MP->display_name }}</p>
-                                    </div>
-                                    <div>
-                                        <a href="#"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-slate-600 text-[12px] text-blue-600">{{ $MP->total_estudiantes }}</a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('estudiante.curso', $MP->id) }}"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-green-600 text-green-600 hover:text-white hover:bg-green-600">
-                                            <i class='bx bx-book'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('curso.reprobaciones', $MP->id) }}" title="Estudiantes reprobados"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                            <i class='bx bx-error-circle'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <form action="{{ route('curso.destroy', $MP->id) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                onclick="return confirm('¿Estás seguro de eliminar este curso?')"
-                                                class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                                <i class='bx bx-trash'></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-
-                    </div>
-                    <div class="group w-full">
-                        <!-- Botón principal -->
-                        <a href="#"
-                            class="w-full text-center flex justify-center items-center text-[12px] bg-[#3B82F5] text-white h-9 hover:bg-[#2c69cc] rounded-sm font-semibold transition-colors">
-                            TURNO TARDE
-                        </a>
-
-                        <!-- Contenido oculto que se mostrará al hacer hover -->
-                        <div
-                            class="flex flex-col mt-2 gap-1 bg-slate-200 p-2 rounded-sm max-h-0 overflow-hidden opacity-0 group-hover:max-h-96 group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                            @foreach ($Tprimaria as $TP)
-                                <div class="flex flex-row gap-1">
-                                    <div
-                                        class="border bg-white border-slate-600 h-9 flex justify-center items-center w-full hover:bg-slate-500 hover:text-white cursor-pointer">
-                                        <p class="text-[12px]">{{ $TP->display_name }}</p>
-                                    </div>
-                                    <div>
-                                        <a href="#"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-slate-600 text-[12px] text-blue-600">{{ $TP->total_estudiantes }}</a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('estudiante.curso', $TP->id) }}"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-green-600 text-green-600 hover:text-white hover:bg-green-600">
-                                            <i class='bx bx-book'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('curso.reprobaciones', $TP->id) }}" title="Estudiantes reprobados"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                            <i class='bx bx-error-circle'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <form action="{{ route('curso.destroy', $TP->id) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                onclick="return confirm('¿Estás seguro de eliminar este curso?')"
-                                                class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                                <i class='bx bx-trash'></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="flex-auto">
-                <div
-                    class=" bg-white flex flex-col flex-auto items-center justify-center p-4 border border-slate-300 shadow-md rounded-xs h-fit">
-                    <p class="text-[14px] font-semibold">SECUNDARIA COMUNITARIA PRODUCTIVA</p>
-                    <p class="text-[10px]">Unidad Educativa Cristiano Vida Nueva</p>
-                </div>
-                {{-- <div class=" flex mt-1 bg-white h-fit border border-slate-300 shadow-md rounded-xs p-4">
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Estudiantes</p>
-                    </div>
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Retirados</p>
-                    </div>
-                    <div class="flex-auto justify-center flex flex-col items-center">
-                        <p class="text-[14px] font-semibold">250</p>
-                        <p class="text-[10px]">Efectivo</p>
-                    </div>
-                </div> --}}
-                <div class="flex flex-col mt-1 bg-white h-fit border border-slate-300 shadow-md rounded-xs p-4">
-                    <div class="group w-full">
-                        <!-- Botón principal -->
-                        <a href="#"
-                            class="w-full text-center flex justify-center items-center text-[12px] bg-[#3B82F5] text-white h-9 hover:bg-[#2c69cc] rounded-sm font-semibold transition-colors">
-                            TURNO MAÑANA
-                        </a>
-
-                        <!-- Contenido oculto que se mostrará al hacer hover -->
-                        <div
-                            class="flex flex-col mt-2 gap-1 bg-slate-200 p-2 rounded-sm max-h-0 overflow-hidden opacity-0 group-hover:max-h-[550px] group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                            @foreach ($Msecundaria as $MS)
-                                <div class="flex flex-row gap-1">
-                                    <div
-                                        class="border bg-white border-slate-600 h-9 flex justify-center items-center w-full hover:bg-slate-500 hover:text-white cursor-pointer">
-                                        <p class="text-[12px]">{{ $MS->display_name }}</p>
-                                    </div>
-                                    <div>
-                                        <a href="#"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-slate-600 text-[12px] text-blue-600">{{ $MS->total_estudiantes }}</a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('estudiante.curso', $MS->id) }}"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-green-600 text-green-600 hover:text-white hover:bg-green-600">
-                                            <i class='bx bx-book'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('curso.reprobaciones', $MS->id) }}" title="Estudiantes reprobados"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                            <i class='bx bx-error-circle'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <form action="{{ route('curso.destroy', $MS->id) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                onclick="return confirm('¿Estás seguro de eliminar este curso?')"
-                                                class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                                <i class='bx bx-trash'></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-
-                    </div>
-                    <div class="group w-full">
-                        <!-- Botón principal -->
-                        <a href="#"
-                            class="w-full text-center flex justify-center items-center text-[12px] bg-[#3B82F5] text-white h-9 hover:bg-[#2c69cc] rounded-sm font-semibold transition-colors">
-                            TURNO TARDE
-                        </a>
-
-                        <!-- Contenido oculto que se mostrará al hacer hover -->
-                        <div
-                            class="flex flex-col mt-2 gap-1 bg-slate-200 p-2 rounded-sm max-h-0 overflow-hidden opacity-0 group-hover:max-h-96 group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                            @foreach ($Tsecundaria as $TS)
-                                <div class="flex flex-row gap-1">
-                                    <div
-                                        class="border bg-white border-slate-600 h-9 flex justify-center items-center w-full hover:bg-slate-500 hover:text-white cursor-pointer">
-                                        <p class="text-[12px]">{{ $TS->display_name }}</p>
-                                    </div>
-                                    <div>
-                                        <a href="#"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-slate-600 text-[12px] text-blue-600">{{ $TS->total_estudiantes }}</a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('estudiante.curso', $TS->id) }}"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-green-600 text-green-600 hover:text-white hover:bg-green-600">
-                                            <i class='bx bx-book'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('curso.reprobaciones', $TS->id) }}" title="Estudiantes reprobados"
-                                            class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                            <i class='bx bx-error-circle'></i>
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <form action="{{ route('curso.destroy', $TS->id) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                onclick="return confirm('¿Estás seguro de eliminar este curso?')"
-                                                class="h-9 flex bg-white justify-center items-center w-9 border border-red-600 text-red-600 hover:text-white hover:bg-red-600">
-                                                <i class='bx bx-trash'></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="fixed bottom-16 right-5 animate-bounce ">
+        {{-- <div class="fixed bottom-16 right-5 animate-bounce ">
             <a href="#" id="openModal"
                 class="px-5 py-2 text-blue-600 border border-blue-600 bg-white rounded-lg hover:text-white hover:bg-blue-700 text-md transition-all">
                 Nuevo
                 curso </a>
-        </div>
+        </div> --}}
         @if (session('error'))
             <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 3000)" x-show="show"
                 x-transition:enter="transition transform ease-out duration-300"
