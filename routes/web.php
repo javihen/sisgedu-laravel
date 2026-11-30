@@ -51,6 +51,8 @@ Route::get('/curso/{idCurso}/historial-bth-masivo', [HistorialBthController::cla
     ->name('curso.historial-bth-masivo.obtener');
 Route::put('/curso/{idCurso}/historial-bth-masivo', [HistorialBthController::class, 'actualizarMasivo'])
     ->name('curso.historial-bth-masivo.actualizar');
+Route::get('/curso/{idCurso}/bth-excelencia.xlsx', [HistorialBthController::class, 'exportarExcel'])
+    ->name('curso.bth-excelencia.excel');
 Route::get('/curso/{turno}/{nivel}', [CursoController::class, 'getCursos'])->name('curso.getCursos');
 // API: todos los cursos (para poblar selects)
 Route::get('/cursos', [CursoController::class, 'listAll'])->name('curso.listAll');

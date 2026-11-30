@@ -2,16 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\BthExcelenciaCursoExport;
 use App\Models\Asignacion;
+use App\Models\Curso;
 use App\Models\Estudiante;
 use App\Models\Gestion;
 use App\Models\Inscripcion;
 use App\Models\Nota;
 use App\Models\PromedioHistoricoBth;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class HistorialBthController extends Controller
 {
@@ -237,6 +242,103 @@ class HistorialBthController extends Controller
                 ];
             }),
         ]);
+    }
+
+    public function exportarExcel(string $idCurso)
+    {
+        $idGestion = session('gestion_activa');
+        abort_if(! $idGestion, 409, 'No hay una gestión activa para generar el reporte.');
+
+        $curso = Curso::findOrFail($idCurso);
+        $gestion = Gestion::findOrFail($idGestion);
+        $materiasTecnicas = $this->materiasDelCurso($idCurso)
+            ->filter(fn ($materia) => str_contains(
+                Str::ascii(mb_strtolower(trim($materia->area), 'UTF-8')),
+                'tecnica tecnologica'
+            ))
+            ->values();
+        $materiasExactas = $materiasTecnicas
+            ->filter(fn ($materia) => Str::ascii(mb_strtolower(trim($materia->area), 'UTF-8')) === 'tecnica tecnologica')
+            ->values();
+        $materiasCandidatas = $materiasExactas->isNotEmpty() ? $materiasExactas : $materiasTecnicas;
+
+        abort_if(
+            $materiasCandidatas->isEmpty(),
+            404,
+            'El curso no tiene asignada la materia Técnica Tecnológica en la gestión activa.'
+        );
+        abort_if(
+            $materiasCandidatas->count() > 1,
+            409,
+            'El curso tiene más de una materia Técnica Tecnológica asignada; no se puede determinar cuál exportar.'
+        );
+
+        $materia = $materiasCandidatas->first();
+        $inscripciones = Inscripcion::query()
+            ->with('estudiante')
+            ->where('id_curso', $idCurso)
+            ->where('id_gestion', $idGestion)
+            ->whereHas('estudiante')
+            ->get()
+            ->unique('id_estudiante')
+            ->sortBy(fn (Inscripcion $inscripcion) => mb_strtolower(trim(
+                $inscripcion->estudiante->appaterno.' '.$inscripcion->estudiante->apmaterno.' '.$inscripcion->estudiante->nombres
+            )))
+            ->values();
+        $idsEstudiantes = $inscripciones->pluck('id_estudiante')->all();
+        $historicos = PromedioHistoricoBth::query()
+            ->whereIn('id_estudiante', $idsEstudiantes)
+            ->where('id_materia', $materia->id_materia)
+            ->whereIn('anio', [2024, 2025, 2026])
+            ->get()
+            ->keyBy(fn (PromedioHistoricoBth $registro) => "{$registro->id_estudiante}|{$registro->anio}");
+        $promedios2026 = $this->promediosFinalesGestionMasivos(
+            $idsEstudiantes,
+            $idCurso,
+            (int) $materia->id_materia
+        );
+
+        $filas = $inscripciones->map(function (Inscripcion $inscripcion) use ($historicos, $promedios2026) {
+            $estudiante = $inscripcion->estudiante;
+            $idEstudiante = $estudiante->id_estudiante;
+            $promedios = [];
+
+            foreach ([2024, 2025] as $anio) {
+                $promedio = $historicos->get("{$idEstudiante}|{$anio}")?->promedio;
+                $promedios[$anio] = $promedio === null ? null : (int) round((float) $promedio);
+            }
+
+            $promedio2026 = $promedios2026->get($idEstudiante)
+                ?? $historicos->get("{$idEstudiante}|2026")?->promedio;
+            $promedios[2026] = $promedio2026 === null ? null : (int) round((float) $promedio2026);
+            $promediosDisponibles = collect($promedios)->filter(fn ($promedio) => $promedio !== null);
+            $fechaNacimiento = $estudiante->fecha_nacimiento;
+
+            return [
+                'nombre' => trim("{$estudiante->appaterno} {$estudiante->apmaterno} {$estudiante->nombres}"),
+                'rude' => $estudiante->rude,
+                'ci' => $estudiante->ci,
+                'fecha_nacimiento' => $fechaNacimiento
+                    ? Carbon::parse($fechaNacimiento)->format('d/m/Y')
+                    : null,
+                'edad' => $fechaNacimiento
+                    ? Carbon::parse($fechaNacimiento)->diff(Carbon::today())->format('%y años %m meses')
+                    : null,
+                'promedio_2024' => $promedios[2024],
+                'promedio_2025' => $promedios[2025],
+                'promedio_2026' => $promedios[2026],
+                'promedio_final' => $promediosDisponibles->isNotEmpty()
+                    ? (int) round($promediosDisponibles->avg())
+                    : null,
+            ];
+        })->all();
+
+        $idArchivo = preg_replace('/[^A-Za-z0-9_-]/', '_', $curso->id);
+
+        return Excel::download(
+            new BthExcelenciaCursoExport($filas),
+            "BTH_Excelencia_{$idArchivo}_{$gestion->anio}.xlsx",
+        );
     }
 
     public function actualizarMasivo(Request $request, string $idCurso): JsonResponse
